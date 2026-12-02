@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script src="./_runtime/open-from-disk.js" data-key="31994ff6-e330-4960-aa97-c3788a532765"></script>
+<head><script src="./_runtime/open-from-disk.js" data-key="63d248fd-9384-4adc-9a25-5fbf8a72a06f"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mx Web Login</title>
@@ -154,7 +154,7 @@ input::placeholder{color:var(--onSurfaceVariant)}
   <footer style="display:flex;justify-content:center;padding:var(--sizingMed);font-size:12px;font-weight:400;color:var(--onSurfaceVariant)">Version 2.3.1</footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"mode": {"editor": "enum", "default": "light", "options": ["light", "dark"], "tsType": "&#39;light&#39; | &#39;dark&#39;", "section": "Prototype"}, "show": {"editor": "enum", "default": "normal", "options": ["normal", "error", "checking"], "tsType": "&#39;normal&#39; | &#39;error&#39; | &#39;checking&#39;", "section": "Enter workspace"}, "loading": {"editor": "boolean", "default": false, "tsType": "boolean", "section": "Loading overlay"}}'>
+<script type="text/x-dc" data-dc-script data-props='{"mode": {"editor": "enum", "default": "dark", "options": ["light", "dark"], "tsType": "&#39;light&#39; | &#39;dark&#39;", "section": "Prototype"}, "show": {"editor": "enum", "default": "normal", "options": ["normal", "error", "checking"], "tsType": "&#39;normal&#39; | &#39;error&#39; | &#39;checking&#39;", "section": "Enter workspace"}, "loading": {"editor": "boolean", "default": false, "tsType": "boolean", "section": "Loading overlay"}}'>
 class Component extends DCLogic {
   state = { step: 'workspace', workspace: '', focus: false, checking: false, error: false, group: null, picked: null, filter: '', loading: false };
   componentWillUnmount() { clearTimeout(this._t); clearTimeout(this._l); }
@@ -197,7 +197,7 @@ class Component extends DCLogic {
       isLoading: s.loading || !!p.loading,
       pickDisabled: !canPick, pickCursor: canPick ? 'pointer' : 'default', pickOpacity: canPick ? '1' : '.4', pickedName: s.picked || '',
       toWorkspace: () => this.setState({ step: 'workspace' }), toGroups: () => this.setState({ step: 'groups' }), toPick: () => this.setState({ step: 'pick' }),
-      theme: (p.mode ?? 'light') === 'dark' ? 'dark' : 'light',
+      theme: (p.mode ?? 'dark') === 'dark' ? 'dark' : 'light',
       isWorkspace: s.step === 'workspace', isNext: s.step === 'next',
       workspace: s.workspace,
       setWorkspace: e => this.setState({ workspace: e.target.value, error: false }),

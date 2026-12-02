@@ -3,7 +3,7 @@
 This file holds the standing rules for this project: read it before changing anything. No record of decisions is kept in this project.
 
 ## Reference: MX mocks (V1 product)
-- Project `22570fd9-2e4e-40d4-beb2-270816805784` (https://claude.ai/design/p/22570fd9-2e4e-40d4-beb2-270816805784). Pull content/features from it into V2 as needed. Key files: `Web App.dc.html` → `web-app.jsx` (all screens), `Mobile App.dc.html`, `release-notes.js` (shared `window.MX_RELEASES`), `simulators/`. Local copies for grep live in `_ref/` (read-only reference, not part of V2).
+- Project `22570fd9-2e4e-40d4-beb2-270816805784` (https://claude.ai/design/p/22570fd9-2e4e-40d4-beb2-270816805784). Pull content/features from it into V2 as needed. Key files: `Web App.dc.html` → `web-app.jsx` (all screens), `Mobile App.dc.html`, `release-notes.js` (shared `window.MX_RELEASES`), `simulators/`.
 
 ## LOCKED (turn 8) — canonical shells and rails
 `Mx Web.dc.html` is the one true mock (Joel, 16 Nov 2026). The earlier canonical frames lived in `Mx IA Explorations.dc.html` (6a Student Home · 6d Student Tasks · 7a Instructor Home · 7b Admin Home · 6b/6c Milestones · 5b ⌘K); that page has been deleted.
@@ -21,7 +21,7 @@ The design system is its own artifact: **MX DS V3**, https://claude.ai/artifact/
 1. A page may use ONLY what MX DS V3 defines. If a design needs something the system does not have (a colour role, a text token, a height for a new kind of widget), STOP and ask Joel. Never invent, rename or approximate a token, and never add one to the system without his approval.
 2. Before every save of a page or a component file, run `node tools/check-ds.js "<page>.dc.html"` (or `design-studio.jsx`) from `project/`. It must print `0 violations`. A page with violations is not saved.
 3. The design system is installed in this project at `ds/mx/` (`tokens.css` and `fonts/`), copied by the server straight from the MX DS V3 artifact. Pages load it with `<link rel="stylesheet" href="ds/mx/tokens.css">`. The copy does not update by itself: when the design system changes, install it again from the artifact (same paths). Never edit anything under `ds/mx/` by hand.
-4. Anything brought in from the V1 mocks (`_ref/`) is rewritten onto MX DS V3 before it lands.
+4. Anything brought in from the V1 mocks is rewritten onto MX DS V3 before it lands.
 
 ### What the system fixes
 - **Colour.** A widget is coloured only by a member of Flutter's `ColorScheme` (the 46-member list in the design system README) or by an accent (`accent1`–`accent4`), named exactly as in Flutter: `var(--primary)`, `var(--onPrimaryContainer)`, `var(--surfaceContainerLow)`, `var(--accent1)`. Palette steps (`teal600`…) only define hex values and are never used in a page. No hex, rgb() or named colours in a page. Keep pairs together (primary/onPrimary, accent1/accent2, accent3/accent4). No green: done = primary, in progress = inversePrimary, attention = accents, error only for real failures.
@@ -49,4 +49,4 @@ The design system is its own artifact: **MX DS V3**, https://claude.ai/artifact/
 - `design-studio.jsx` is a React component file loaded by `Mx Web.dc.html`, not page template: it cannot be edited by clicking in the canvas editor. Font size, weight and letter spacing may be written only in its `TX` table between the two `ds-check:text-tokens` markers; everything else uses `tx("tokenName", colour)`. Publish it with content type `text/javascript`.
 - `Mx Web Login.dc.html` holds the whole web login flow in one file (screens are steps in state). `Mx Mobile Login.dc.html` is planned on the same model and does not exist yet.
 - In SVG, gradient ids must not contain a colour word or hex-looking text, or the check reads them as raw colours.
-- `_ref/` is an older read-only copy of the original mock. The current original is the artifact "MX" (https://claude.ai/artifact/WKd8JcnAwLqmngqdaG371F).
+- The original mock is the artifact "MX" (https://claude.ai/artifact/WKd8JcnAwLqmngqdaG371F).

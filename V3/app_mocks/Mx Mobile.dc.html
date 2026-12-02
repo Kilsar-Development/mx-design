@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script src="./_runtime/open-from-disk.js" data-key="31994ff6-e330-4960-aa97-c3788a532765"></script>
+<head><script src="./_runtime/open-from-disk.js" data-key="63d248fd-9384-4adc-9a25-5fbf8a72a06f"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mx Mobile</title>
@@ -268,14 +268,14 @@ main::-webkit-scrollbar,.mxm-x::-webkit-scrollbar{display:none}
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"role": {"editor": "enum", "default": "student", "options": ["student", "instructor", "admin"], "tsType": "&#39;student&#39; | &#39;instructor&#39; | &#39;admin&#39;", "section": "Prototype"}, "mode": {"editor": "enum", "default": "light", "options": ["light", "dark"], "tsType": "&#39;light&#39; | &#39;dark&#39;", "section": "Prototype"}, "jobs": {"editor": "boolean", "default": true, "tsType": "boolean", "section": "Features"}}'>
+<script type="text/x-dc" data-dc-script data-props='{"role": {"editor": "enum", "default": "student", "options": ["student", "instructor", "admin"], "tsType": "&#39;student&#39; | &#39;instructor&#39; | &#39;admin&#39;", "section": "Prototype"}, "mode": {"editor": "enum", "default": "dark", "options": ["light", "dark"], "tsType": "&#39;light&#39; | &#39;dark&#39;", "section": "Prototype"}, "jobs": {"editor": "boolean", "default": true, "tsType": "boolean", "section": "Features"}}'>
 class Component extends DCLogic {
   state = { tab: 'home', homeF: 'todo', work: 'tasks', taskF: 'all', toast: '' };
   say(msg) { this.setState({ toast: msg }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2200); }
   componentWillUnmount() { clearTimeout(this._t); }
   renderVals() {
     const p = this.props, s = this.state;
-    const dark = (p.mode ?? 'light') === 'dark';
+    const dark = (p.mode ?? 'dark') === 'dark';
     const role = p.role ?? 'student', isStudent = role === 'student';
     const hasJobs = p.jobs ?? true, hasOrion = true, hasMilestones = true; // Orion and Milestones are always on (Joel, 16 Nov 2026)
     const P = 'var(--primary)', PC = 'var(--primaryContainer)', ONPC = 'var(--onPrimaryContainer)', ONS = 'var(--onSurface)', ONSV = 'var(--onSurfaceVariant)', T = 'var(--tertiary)', AC = 'var(--accent3)', ONAC = 'var(--accent4)', SURF = 'var(--surface)';
