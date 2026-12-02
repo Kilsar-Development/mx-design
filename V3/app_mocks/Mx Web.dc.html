@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-<head>
+<head><script src="./_runtime/open-from-disk.js" data-key="31994ff6-e330-4960-aa97-c3788a532765"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
@@ -81,6 +81,7 @@ a{color:var(--primary)}a:hover{color:var(--onPrimaryContainer)}
             <span onClick="{{ c.go }}" style="height:30px;padding:0 var(--sizingSmall);border-radius:15px;white-space:nowrap;background:{{ c.bg }};color:{{ c.fg }};font-size:13px;font-weight:{{ c.weight }};display:flex;align-items:center;gap:var(--sizingXSmall);cursor:pointer;transition:background 125ms cubic-bezier(0.42, 0, 0.58, 1)">{{ c.label }} <span style="color:{{ c.countFg }}">{{ c.count }}</span></span>
           </sc-for>
           <span style="flex:1"></span>
+          <span onClick="{{ homeRefresh }}" title="Refresh" style="width:36px;height:36px;border-radius:var(--smallBorderRadius);border:1px solid var(--outlineVariant);background:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--onSurfaceVariant)" style-hover="background:var(--tertiary)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"></path></svg></span>
         </div>
         <sc-for list="{{ homeRows }}" as="r" hint-placeholder-count="4">
           <div onClick="{{ r.open }}" style="display:flex;align-items:center;gap:var(--sizingSmall);padding:var(--sizingSmall) var(--sizingMed);border-bottom:1px solid var(--outlineVariant);cursor:pointer;transition:background 125ms cubic-bezier(0.42, 0, 0.58, 1)" style-hover="background:var(--surfaceContainerLow)">
@@ -102,18 +103,36 @@ a{color:var(--primary)}a:hover{color:var(--onPrimaryContainer)}
   <div data-screen-label="Student Tasks" style="display:flex;flex-direction:column;gap:var(--sizingMed);padding:var(--sizingMed) var(--sizingLarge) var(--sizingLarge);animation:mx-in 250ms cubic-bezier(0.42, 0, 0.58, 1)">
     <h1 style="margin:0;font-size:30px;font-weight:700;letter-spacing:-0.02em">Tasks</h1>
     <div style="display:flex;gap:var(--sizingXSmall);flex-wrap:wrap;align-items:center">
-      <sc-for list="{{ filterChips }}" as="c" hint-placeholder-count="5"><span onClick="{{ c.go }}" style="height:30px;padding:0 var(--sizingSmall);border-radius:15px;white-space:nowrap;background:{{ c.bg }};color:{{ c.fg }};border:{{ c.border }};font-size:13px;font-weight:{{ c.weight }};display:flex;align-items:center;gap:var(--sizingXSmall);cursor:pointer">{{ c.label }}</span></sc-for>
+      <sc-for list="{{ filterChips }}" as="c" hint-placeholder-count="5"><span style="position:relative;display:flex"><span onClick="{{ c.go }}" style="height:30px;padding:0 var(--sizingSmall);border-radius:15px;white-space:nowrap;background:{{ c.bg }};color:{{ c.fg }};border:{{ c.border }};font-size:13px;font-weight:{{ c.weight }};display:flex;align-items:center;gap:var(--sizingXSmall);cursor:pointer">{{ c.label }}</span>
+        <sc-if value="{{ c.open }}" hint-placeholder-val="{{ false }}">
+        <div onClick="{{ pickClose }}" style="position:fixed;inset:0;z-index:10"></div>
+        <div data-screen-label="Filter picker" style="position:absolute;top:36px;left:0;z-index:11;width:340px;background:var(--surface);border:1px solid var(--outline);border-radius:var(--medBorderRadius);box-shadow:var(--mx-drop-shadow);display:flex;flex-direction:column;overflow:hidden;animation:mx-in 125ms cubic-bezier(0.42, 0, 0.58, 1)">
+          <div style="padding:var(--sizingSmall);border-bottom:1px solid var(--outlineVariant)"><input value="{{ pickQ }}" onInput="{{ setPickQ }}" onKeyDown="{{ pickKey }}" placeholder="{{ pickPlaceholder }}" style="height:40px;width:100%;box-sizing:border-box;padding:0 var(--sizingSmall);border:1px solid var(--outline);border-radius:var(--smallBorderRadius);background:var(--surface);color:var(--onSurface);font:inherit;font-size:14px;font-weight:400;outline:none"></div>
+          <div style="max-height:300px;overflow:auto;display:flex;flex-direction:column">
+            <sc-for list="{{ pickRows }}" as="o" hint-placeholder-count="6">
+              <sc-if value="{{ o.isHead }}" hint-placeholder-val="{{ false }}"><div style="position:sticky;top:0;padding:var(--sizingXSmall) var(--sizingSmall);background:var(--surfaceContainerLow);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--onSurfaceVariant)">{{ o.label }}</div></sc-if>
+              <sc-if value="{{ o.isNote }}" hint-placeholder-val="{{ false }}"><div style="padding:var(--sizingSmall);font-size:12px;font-weight:400;color:var(--onSurfaceVariant)">{{ o.label }}</div></sc-if>
+              <sc-if value="{{ o.isOpt }}" hint-placeholder-val="{{ true }}"><div onClick="{{ o.go }}" style="display:flex;align-items:center;gap:var(--sizingSmall);min-height:36px;padding:var(--sizingXSmall) var(--sizingSmall);cursor:pointer;background:{{ o.bg }};transition:background 125ms cubic-bezier(0.42, 0, 0.58, 1)" style-hover="background:var(--surfaceContainerLow)">
+                <sc-if value="{{ o.isCode }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-family:var(--font-mono);font-weight:400;color:var(--onSurface);flex:none;width:96px">{{ o.label }}</span><span style="font-size:13px;font-weight:400;color:var(--onSurfaceVariant);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ o.name }}</span></sc-if>
+                <sc-if value="{{ o.isPlain }}" hint-placeholder-val="{{ true }}"><span style="font-size:13px;font-weight:600;color:var(--onSurface);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ o.label }}</span></sc-if>
+                <span style="font-size:13px;font-weight:700;color:var(--primary);flex:none">{{ o.tick }}</span>
+              </div></sc-if>
+            </sc-for>
+          </div>
+          <sc-if value="{{ pickHasSel }}" hint-placeholder-val="{{ false }}"><div style="display:flex;padding:var(--sizingXSmall) var(--sizingSmall);border-top:1px solid var(--outlineVariant)"><span onClick="{{ pickClear }}" style="height:32px;padding:0 var(--sizingSmall);border-radius:var(--smallBorderRadius);color:var(--primary);font-size:13px;font-weight:600;display:flex;align-items:center;cursor:pointer" style-hover="background:var(--surfaceContainerLow)">Clear</span></div></sc-if>
+        </div>
+        </sc-if></span></sc-for>
       <span style="font-size:12px;color:var(--onSurfaceVariant);margin-left:var(--sizingXSmall);font-weight:400">{{ taskCountLabel }}</span>
+      <span onClick="{{ clearTaskFilters }}" style="height:32px;padding:0 var(--sizingSmall);border-radius:var(--smallBorderRadius);color:var(--primary);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;cursor:pointer;white-space:nowrap;margin-left:var(--sizingXSmall);transition:background 125ms cubic-bezier(0.42, 0, 0.58, 1)" style-hover="background:var(--surfaceContainerLow)">Clear</span>
     </div>
     <div style="background:var(--surface);border-radius:var(--medBorderRadius);border:1px solid var(--outline);overflow:hidden">
-      <div style="display:grid;grid-template-columns:minmax(0,1fr) 220px 110px 90px 100px;gap:var(--sizingSmall);padding:var(--sizingSmall) var(--sizingMed);border-bottom:1px solid var(--outline);font-size:11px;font-weight:700;text-transform:uppercase;color:var(--onSurfaceVariant);letter-spacing:.08em">
-        <sc-for list="{{ taskCols }}" as="c" hint-placeholder-count="5"><span onClick="{{ c.go }}" style="display:flex;align-items:center;gap:var(--sizingTiny);cursor:pointer;color:{{ c.fg }};user-select:none" style-hover="color:var(--onSurface)">{{ c.label }}<span style="font-size:11px;font-weight:700;letter-spacing:.08em">{{ c.arrow }}</span></span></sc-for><span></span></div>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) 220px 110px 100px;gap:var(--sizingSmall);padding:var(--sizingSmall) var(--sizingMed);border-bottom:1px solid var(--outline);font-size:11px;font-weight:700;text-transform:uppercase;color:var(--onSurfaceVariant);letter-spacing:.08em">
+        <sc-for list="{{ instrTaskCols }}" as="c" hint-placeholder-count="4"><span onClick="{{ c.go }}" style="display:flex;align-items:center;gap:var(--sizingTiny);cursor:pointer;color:{{ c.fg }};user-select:none" style-hover="color:var(--onSurface)">{{ c.label }}<span style="font-size:11px;font-weight:700;letter-spacing:.08em">{{ c.arrow }}</span></span></sc-for><span></span></div>
       <sc-for list="{{ taskRows }}" as="r" hint-placeholder-count="6">
-        <div onClick="{{ openTask }}" style="display:grid;grid-template-columns:minmax(0,1fr) 220px 110px 90px 100px;gap:var(--sizingSmall);align-items:center;padding:var(--sizingSmall) var(--sizingMed);border-bottom:1px solid var(--outlineVariant);cursor:pointer;transition:background 125ms cubic-bezier(0.42, 0, 0.58, 1)" style-hover="background:var(--surfaceContainerLow)">
+        <div onClick="{{ r.start }}" style="display:grid;grid-template-columns:minmax(0,1fr) 220px 110px 100px;gap:var(--sizingSmall);align-items:center;padding:var(--sizingSmall) var(--sizingMed);border-bottom:1px solid var(--outlineVariant);cursor:pointer;transition:background 125ms cubic-bezier(0.42, 0, 0.58, 1)" style-hover="background:var(--surfaceContainerLow)">
           <div style="display:flex;align-items:center;gap:var(--sizingSmall);min-width:0"><span style="width:36px;height:36px;border-radius:var(--smallBorderRadius);background:{{ r.iconBg }};color:{{ r.iconFg }};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:10px;flex:none">{{ r.icon }}</span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.title }}</span><span style="font-size:12px;color:var(--onSurfaceVariant);font-weight:400">{{ r.sub }}</span></div></div>
           <span style="font-size:13px;color:var(--onSurfaceVariant);font-weight:400">{{ r.block }}</span>
           <span style="font-size:12px;font-family:var(--font-mono);color:var(--onSurfaceVariant);font-weight:400">{{ r.acs }}</span>
-          <span style="font-size:13px;font-weight:600;color:{{ r.dueFg }}">{{ r.due }}</span>
           <span style="height:32px;padding:0 var(--sizingSmall);border-radius:var(--smallBorderRadius);background:{{ r.btnBg }};color:{{ r.btnFg }};border:{{ r.btnBorder }};font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">{{ r.btn }}</span>
         </div>
       </sc-for>
@@ -126,8 +145,27 @@ a{color:var(--primary)}a:hover{color:var(--onPrimaryContainer)}
   <div data-screen-label="Instructor Tasks" style="display:flex;flex-direction:column;gap:var(--sizingMed);padding:var(--sizingMed) var(--sizingLarge) var(--sizingLarge);animation:mx-in 250ms cubic-bezier(0.42, 0, 0.58, 1)">
     <h1 style="margin:0;font-size:30px;font-weight:700;letter-spacing:-0.02em">Tasks</h1>
     <div style="display:flex;gap:var(--sizingXSmall);flex-wrap:wrap;align-items:center">
-      <sc-for list="{{ filterChips }}" as="c" hint-placeholder-count="5"><span onClick="{{ c.go }}" style="height:30px;padding:0 var(--sizingSmall);border-radius:15px;white-space:nowrap;background:{{ c.bg }};color:{{ c.fg }};border:{{ c.border }};font-size:13px;font-weight:{{ c.weight }};display:flex;align-items:center;gap:var(--sizingXSmall);cursor:pointer">{{ c.label }}</span></sc-for>
+      <sc-for list="{{ filterChips }}" as="c" hint-placeholder-count="5"><span style="position:relative;display:flex"><span onClick="{{ c.go }}" style="height:30px;padding:0 var(--sizingSmall);border-radius:15px;white-space:nowrap;background:{{ c.bg }};color:{{ c.fg }};border:{{ c.border }};font-size:13px;font-weight:{{ c.weight }};display:flex;align-items:center;gap:var(--sizingXSmall);cursor:pointer">{{ c.label }}</span>
+        <sc-if value="{{ c.open }}" hint-placeholder-val="{{ false }}">
+        <div onClick="{{ pickClose }}" style="position:fixed;inset:0;z-index:10"></div>
+        <div data-screen-label="Filter picker" style="position:absolute;top:36px;left:0;z-index:11;width:340px;background:var(--surface);border:1px solid var(--outline);border-radius:var(--medBorderRadius);box-shadow:var(--mx-drop-shadow);display:flex;flex-direction:column;overflow:hidden;animation:mx-in 125ms cubic-bezier(0.42, 0, 0.58, 1)">
+          <div style="padding:var(--sizingSmall);border-bottom:1px solid var(--outlineVariant)"><input value="{{ pickQ }}" onInput="{{ setPickQ }}" onKeyDown="{{ pickKey }}" placeholder="{{ pickPlaceholder }}" style="height:40px;width:100%;box-sizing:border-box;padding:0 var(--sizingSmall);border:1px solid var(--outline);border-radius:var(--smallBorderRadius);background:var(--surface);color:var(--onSurface);font:inherit;font-size:14px;font-weight:400;outline:none"></div>
+          <div style="max-height:300px;overflow:auto;display:flex;flex-direction:column">
+            <sc-for list="{{ pickRows }}" as="o" hint-placeholder-count="6">
+              <sc-if value="{{ o.isHead }}" hint-placeholder-val="{{ false }}"><div style="position:sticky;top:0;padding:var(--sizingXSmall) var(--sizingSmall);background:var(--surfaceContainerLow);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--onSurfaceVariant)">{{ o.label }}</div></sc-if>
+              <sc-if value="{{ o.isNote }}" hint-placeholder-val="{{ false }}"><div style="padding:var(--sizingSmall);font-size:12px;font-weight:400;color:var(--onSurfaceVariant)">{{ o.label }}</div></sc-if>
+              <sc-if value="{{ o.isOpt }}" hint-placeholder-val="{{ true }}"><div onClick="{{ o.go }}" style="display:flex;align-items:center;gap:var(--sizingSmall);min-height:36px;padding:var(--sizingXSmall) var(--sizingSmall);cursor:pointer;background:{{ o.bg }};transition:background 125ms cubic-bezier(0.42, 0, 0.58, 1)" style-hover="background:var(--surfaceContainerLow)">
+                <sc-if value="{{ o.isCode }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-family:var(--font-mono);font-weight:400;color:var(--onSurface);flex:none;width:96px">{{ o.label }}</span><span style="font-size:13px;font-weight:400;color:var(--onSurfaceVariant);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ o.name }}</span></sc-if>
+                <sc-if value="{{ o.isPlain }}" hint-placeholder-val="{{ true }}"><span style="font-size:13px;font-weight:600;color:var(--onSurface);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ o.label }}</span></sc-if>
+                <span style="font-size:13px;font-weight:700;color:var(--primary);flex:none">{{ o.tick }}</span>
+              </div></sc-if>
+            </sc-for>
+          </div>
+          <sc-if value="{{ pickHasSel }}" hint-placeholder-val="{{ false }}"><div style="display:flex;padding:var(--sizingXSmall) var(--sizingSmall);border-top:1px solid var(--outlineVariant)"><span onClick="{{ pickClear }}" style="height:32px;padding:0 var(--sizingSmall);border-radius:var(--smallBorderRadius);color:var(--primary);font-size:13px;font-weight:600;display:flex;align-items:center;cursor:pointer" style-hover="background:var(--surfaceContainerLow)">Clear</span></div></sc-if>
+        </div>
+        </sc-if></span></sc-for>
       <span style="font-size:12px;color:var(--onSurfaceVariant);margin-left:var(--sizingXSmall);font-weight:400">{{ taskCountLabel }}</span>
+      <span onClick="{{ clearTaskFilters }}" style="height:32px;padding:0 var(--sizingSmall);border-radius:var(--smallBorderRadius);color:var(--primary);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;cursor:pointer;white-space:nowrap;margin-left:var(--sizingXSmall);transition:background 125ms cubic-bezier(0.42, 0, 0.58, 1)" style-hover="background:var(--surfaceContainerLow)">Clear</span>
     </div>
     <div style="background:var(--surface);border-radius:var(--medBorderRadius);border:1px solid var(--outline);overflow:hidden">
       <div style="display:grid;grid-template-columns:minmax(0,1fr) 220px 110px 150px;gap:var(--sizingSmall);padding:var(--sizingSmall) var(--sizingMed);border-bottom:1px solid var(--outline);font-size:11px;font-weight:700;text-transform:uppercase;color:var(--onSurfaceVariant);letter-spacing:.08em">
@@ -1506,6 +1544,27 @@ a{color:var(--primary)}a:hover{color:var(--onPrimaryContainer)}
       <sc-for list="{{ libMenuItems }}" as="mi" hint-placeholder-count="4">
         <div onClick="{{ mi.go }}" style="display:flex;align-items:center;gap:var(--sizingSmall);height:34px;padding:0 var(--sizingSmall);border-radius:var(--xSmallBorderRadius);cursor:pointer;font-size:13px;font-weight:{{ mi.weight }};color:{{ mi.fg }};border-top:{{ mi.sep }};margin-top:{{ mi.mt }}" style-hover="background:var(--surfaceContainerLow)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ mi.icon }}"></path></svg><span style="flex:1;white-space:nowrap">{{ mi.label }}</span></div>
       </sc-for>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isWhere }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeAll }}" style="position:fixed;inset:0;background:var(--scrim);z-index:12;display:flex;align-items:center;justify-content:center">
+    <div onClick="{{ stop }}" data-screen-label="Choose block and module dialog" style="width:480px;max-height:80vh;background:var(--surface);border-radius:var(--medBorderRadius);border:1px solid var(--outline);box-shadow:var(--mx-drop-shadow);display:flex;flex-direction:column;animation:mx-in 250ms cubic-bezier(0.42, 0, 0.58, 1)">
+      <div style="display:flex;align-items:flex-start;gap:var(--sizingSmall);padding:var(--sizingMed);border-bottom:1px solid var(--outline)"><div style="display:flex;flex-direction:column;gap:var(--sizingTiny);flex:1;min-width:0"><span style="font-size:18px;font-weight:700">{{ wh.title }}</span><span style="font-size:13px;font-weight:400;color:var(--onSurfaceVariant)">{{ wh.lead }}</span></div><span onClick="{{ closeAll }}" style="width:32px;height:32px;border-radius:50%;background:var(--tertiary);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;font-weight:400;flex:none">✕</span></div>
+      <div style="display:flex;flex-direction:column;gap:var(--sizingMed);padding:var(--sizingMed);flex:1;min-height:0;overflow:auto">
+        <sc-for list="{{ wh.sections }}" as="sec" hint-placeholder-count="2">
+          <div style="display:flex;flex-direction:column;gap:var(--sizingXSmall)">
+            <span style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--onSurfaceVariant)">{{ sec.label }}</span>
+            <sc-if value="{{ sec.isKnown }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;font-weight:600">{{ sec.value }}</span></sc-if>
+            <sc-if value="{{ sec.isNote }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;font-weight:400;color:var(--onSurfaceVariant)">{{ sec.note }}</span></sc-if>
+            <sc-if value="{{ sec.isList }}" hint-placeholder-val="{{ true }}"><div style="display:block;max-height:192px;overflow:auto;border:1px solid var(--outline);border-radius:var(--smallBorderRadius)">
+              <sc-for list="{{ sec.rows }}" as="o" hint-placeholder-count="4"><div onClick="{{ o.go }}" style="display:flex;align-items:center;gap:var(--sizingSmall);min-height:36px;padding:var(--sizingXSmall) var(--sizingSmall);cursor:pointer;background:{{ o.bg }};transition:background 125ms cubic-bezier(0.42, 0, 0.58, 1)" style-hover="background:var(--surfaceContainerLow)"><span style="font-size:13px;font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ o.label }}</span><span style="font-size:13px;font-weight:700;color:var(--primary);flex:none">{{ o.tick }}</span></div></sc-for>
+            </div></sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;gap:var(--sizingXSmall);justify-content:flex-end;padding:var(--sizingMed);border-top:1px solid var(--outline)"><span onClick="{{ closeAll }}" style="height:40px;padding:0 var(--sizingMed);border-radius:var(--smallBorderRadius);border:1.5px solid var(--outline);font-size:14px;font-weight:600;display:flex;align-items:center;cursor:pointer">Cancel</span><span onClick="{{ wh.confirm }}" style="height:40px;padding:0 var(--sizingMed);border-radius:var(--smallBorderRadius);background:{{ wh.btnBg }};color:{{ wh.btnFg }};font-size:14px;font-weight:700;display:flex;align-items:center;cursor:{{ wh.btnCursor }}">Start</span></div>
     </div>
   </div>
   </sc-if>
@@ -3103,12 +3162,12 @@ another@aim.edu" style="min-height:110px;padding:var(--sizingSmall) var(--sizing
   </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;role&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;student&quot;, &quot;options&quot;: [&quot;student&quot;, &quot;instructor&quot;, &quot;admin&quot;], &quot;tsType&quot;: &quot;'student' | 'instructor' | 'admin'&quot;, &quot;section&quot;: &quot;Prototype&quot;}, &quot;mode&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;light&quot;, &quot;options&quot;: [&quot;light&quot;, &quot;dark&quot;], &quot;tsType&quot;: &quot;'light' | 'dark'&quot;, &quot;section&quot;: &quot;Prototype&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;role&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;student&quot;, &quot;options&quot;: [&quot;student&quot;, &quot;instructor&quot;, &quot;admin&quot;], &quot;tsType&quot;: &quot;'student' | 'instructor' | 'admin'&quot;, &quot;section&quot;: &quot;Prototype&quot;}, &quot;mode&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;light&quot;, &quot;options&quot;: [&quot;light&quot;, &quot;dark&quot;], &quot;tsType&quot;: &quot;'light' | 'dark'&quot;, &quot;section&quot;: &quot;Prototype&quot;}, &quot;startAsks&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;block and module&quot;, &quot;options&quot;: [&quot;block and module&quot;, &quot;module only&quot;, &quot;block only&quot;, &quot;nothing&quot;], &quot;tsType&quot;: &quot;'block and module' | 'module only' | 'block only' | 'nothing'&quot;, &quot;section&quot;: &quot;Starting a task&quot;}}">
 class Component extends DCLogic {
   state = (() => {
     let s = {};
     try { s = JSON.parse(localStorage.getItem('mx-web-v2') || '{}'); } catch (e) {}
-    return { role: 'student', route: 'home', theme: 'light', cmdk: false, bell: false, menu: false, allocate: false, toast: '', query: '', statusFilter: 'todo', sort: 'due', sortDir: 'asc', taskStep: 3, taskDone: { 0: true, 1: true, 2: true }, taskMode: 'guided', taskTab: 'figure', evidence: 0, relOpen: {}, relActive: '', acsFilter: true, blockFilter: '', sel: {}, openLevel: 3, ...s, ...(s.route === 'procedure' || s.route === 'worklog' ? { route: 'jobs' } : s.route === 'taskedit' && s.role === 'admin' ? { route: 'procedures' } : {}) };
+    return { role: 'student', route: 'home', theme: 'light', cmdk: false, bell: false, menu: false, allocate: false, toast: '', query: '', statusFilter: 'todo', sort: 'due', sortDir: 'asc', taskStep: 3, taskDone: { 0: true, 1: true, 2: true }, taskMode: 'guided', taskTab: 'figure', evidence: 0, relOpen: {}, relActive: '', acsFilter: '', blockFilter: '', moduleFilter: '', pick: '', pickQ: '', sel: {}, openLevel: 3, ...s, ...(s.route === 'procedure' || s.route === 'worklog' ? { route: 'jobs' } : s.route === 'taskedit' && s.role === 'admin' ? { route: 'procedures' } : {}) };
   })();
   set(p) { this.setState(p, () => { const { role, route, theme, statusFilter, sort, sortDir, openLevel, taskStep, taskDone, taskMode } = this.state; localStorage.setItem('mx-web-v2', JSON.stringify({ role, route, theme, statusFilter, sort, sortDir, openLevel, taskStep, taskDone, taskMode })); }); }
   componentDidMount() {
@@ -3644,7 +3703,7 @@ class Component extends DCLogic {
       libSetList: () => this.set({ libView: 'list' }), libSetGrid: () => this.set({ libView: 'grid' }),
       libListBg: libView === 'list' ? 'var(--surface)' : 'transparent', libListFg: libView === 'list' ? ONS : ONSV, libListShadow: libView === 'list' ? 'var(--mx-drop-shadow)' : 'none',
       libGridBg: libView === 'grid' ? 'var(--surface)' : 'transparent', libGridFg: libView === 'grid' ? ONS : ONSV, libGridShadow: libView === 'grid' ? 'var(--mx-drop-shadow)' : 'none',
-      libRefresh: () => this.flash('Library refreshed'), libAdd: () => this.flash('Add file: next up'),
+      libRefresh: () => this.flash('Library refreshed'), homeRefresh: () => this.flash('List refreshed'), libAdd: () => this.flash('Add file: next up'),
       libHeaders: [['name', 'Name'], ['size', 'Size'], ['type', 'Type'], ['added', 'Date Added']].map(([col, label]) => ({ label, color: libSort.col === col ? ONS : ONSV, arrowOpacity: libSort.col === col ? 1 : 0, arrowRot: libSort.col === col && libSort.dir === 'desc' ? 'rotate(180deg)' : 'none', go: () => this.set({ libSort: libSort.col === col ? { col, dir: libSort.dir === 'asc' ? 'desc' : 'asc' } : { col, dir: 'asc' } }) })),
       libRows,
       libTiles: libItems.map(it => { const ic = LIB_ICON[it.kind] || LIB_ICON.txt; return { ...libTri(it), name: it.name, icon: ic[0], color: ic[1], meta: (it.kind === 'folder' ? 'Folder · ' : '') + libSize(libBytes(it)) + ' · ' + libDate(it.added), open: () => this.flash('Opening ' + it.name) }; }),
@@ -4399,7 +4458,6 @@ class Component extends DCLogic {
       { id: 1, type: 'task', title: 'Hydraulic pump R&R', sub: 'step 4 of 9 · 3D · counts toward Level 4', block: 'Block 4 · Pump maintenance', acs: 'AM.II.D.K3', due: 'Today', st: 'progress', status: 'In progress', btn: 'Resume', icon: '4/9' },
       { id: 2, type: 'task', title: 'Gear retraction · 3D walkthrough', sub: 'Needs revision · M. Reyes: "check torque values on step 6"', block: 'Block 4 · Landing gear', acs: 'AM.II.D.K1', due: 'Overdue', st: 'attention', status: 'Needs revision', btn: 'Fix', icon: '!' },
       { id: 3, type: 'sim', title: 'Pump fault simulator · fault set 2', sub: '2 of 5 scenarios left', block: 'Block 4 · Pump maintenance', acs: 'AM.II.D.R1', due: 'Mon 20', st: 'progress', status: 'In progress', btn: 'Open', icon: '3/5' },
-      { id: 4, type: 'worksheet', title: 'Torque worksheet', sub: '6 questions', block: 'Block 4 · Pump maintenance', acs: 'AM.II.D.S2', due: 'Fri', st: 'open', status: 'Not started', btn: 'Start', icon: 'W' },
       { id: 5, type: 'exam', title: 'Airframe written', sub: '60 q · 90 min · recommended after the two above · reaches Level 4', block: 'Block 4 exam', acs: 'AM.II.D', due: 'Thu 16', st: 'open', status: 'Available', btn: 'Start', icon: 'EX' },
       { id: 6, type: 'task', title: 'Fuel selector valve inspection', sub: '9 steps · 3D', block: 'Block 5 · Fuel systems', acs: 'AM.II.E.K2', due: 'Oct 28', st: 'open', status: 'Not started', btn: 'Start', icon: 'T' },
       { id: 7, type: 'task', title: 'Hydraulic principles · reservoir check', sub: '5 steps', block: 'Block 4 · Hydraulic principles', acs: 'AM.II.D.K2', due: 'Sep 30', st: 'done', status: 'Completed', btn: 'Review', icon: '✓' },
@@ -4414,21 +4472,20 @@ class Component extends DCLogic {
     const ALLOC = { 1: { by: 'Marta Reyes', on: 'Oct 6, 2026', orion: 'Yes', facts: [['Steps', '9'], ['Format', '3D guided']] },
       2: { by: 'Marta Reyes', on: 'Oct 1, 2026', orion: 'Yes', facts: [['Format', '3D walkthrough']], noteBy: 'Needs revision · M. Reyes', note: 'Check torque values on step 6.' },
       3: { by: 'Marta Reyes', on: 'Oct 8, 2026', orion: 'No', facts: [['Scenarios', '5'], ['Completed', '3 of 5']] },
-      4: { by: 'Marta Reyes', on: 'Oct 10, 2026', orion: 'Yes', facts: [['Questions', '6']] },
       5: { by: 'Marta Reyes', on: 'Oct 9, 2026', orion: 'No', facts: [['Mode', 'Exam'], ['Questions', '60'], ['Time limit', '90 min']] },
       6: { by: 'Marta Reyes', on: 'Oct 13, 2026', orion: 'Yes', facts: [['Steps', '9'], ['Format', '3D']] },
       9: { by: 'Marta Reyes', on: 'Oct 14, 2026', orion: 'Yes', facts: [['Mode', 'Speak'], ['Questions', '5']] } };
-    const TYPE_LABEL = { task: 'Task', sim: 'Simulator', worksheet: 'Worksheet', exam: 'Written exam', oral: 'Oral exam' };
+    const TYPE_LABEL = { task: 'Task', sim: 'Simulator', exam: 'Written exam', oral: 'Oral exam' };
     // Home list rows follow the shipped app: an icon per kind of work, "!" when overdue, and a second line of "Kind · count · due".
-    const KIND_ICON = { task: 'M8 3h8l1 2h3v16H4V5h3zM8 11h8M8 15h8', worksheet: 'M8 3h8l1 2h3v16H4V5h3zM8 11h8M8 15h8', exam: 'M5 21V4h12l-2 4 2 4H5', oral: 'M4 5h11v8H8l-4 3zM9 16h8l3 3V9h-2', sim: 'M4 5h16v11H4zM9 20h6M12 16v4' };
-    const COUNT = { 3: '5 scenarios', 4: '6 questions', 5: '60 questions', 9: '5 questions' };
+    const KIND_ICON = { task: 'M8 3h8l1 2h3v16H4V5h3zM8 11h8M8 15h8', exam: 'M5 21V4h12l-2 4 2 4H5', oral: 'M4 5h11v8H8l-4 3zM9 16h8l3 3V9h-2', sim: 'M4 5h16v11H4zM9 20h6M12 16v4' };
+    const COUNT = { 3: '5 scenarios', 5: '60 questions', 9: '5 questions' };
     const oralItem = { id: 9, type: 'oral', title: 'Hydraulics oral exam', sub: '', block: 'Block 4 · Hydraulic principles', acs: 'AM.II.D', due: '', st: 'open', status: 'Not started', btn: 'Start', icon: '' };
     const homeItem = t => { const d = deco(t), over = t.due === 'Overdue', bang = over || t.st === 'attention';
       const dueText = over ? '2d overdue' : t.due ? 'Due ' + t.due : 'No due date';
       return { ...d, ...(bang ? { iconBg: AC, iconFg: ONAC, btnBg: A, btnFg: ONA, btnBorder: 'none' } : {}), kindIcon: KIND_ICON[t.type] || KIND_ICON.task, svgDisplay: bang ? 'none' : 'block', bangDisplay: bang ? 'inline' : 'none',
         count: COUNT[t.id] || '', dueText, line2: [TYPE_LABEL[t.type] || 'Task', t.st === 'attention' ? 'Needs revision' : '', COUNT[t.id] || '', dueText].filter(Boolean).join(' · ') }; };
     const startTask = () => s.role === 'student' ? this.set({ route: 'task', alloc: null }) : this.flash('Task editor: next to design');
-    const homeRows = [tasks[1], tasks[2], tasks[3], tasks[4], oralItem, tasks[5]].map(homeItem).map(r => ({ ...r, open: () => this.set({ alloc: r.id, cmdk: false, menu: false, bell: false }), go: e => { if (e && e.stopPropagation) e.stopPropagation(); startTask(); } }));
+    const homeRows = [2, 3, 5, 9, 6].map(id => [...tasks, oralItem].find(t => t.id === id)).map(homeItem).map(r => ({ ...r, open: () => this.set({ alloc: r.id, cmdk: false, menu: false, bell: false }), go: e => { if (e && e.stopPropagation) e.stopPropagation(); startTask(); } }));
     const alT = s.alloc ? [...tasks, oralItem].find(t => t.id === s.alloc) : null, alD = alT ? homeItem(alT) : null, alX = alT ? (ALLOC[alT.id] || { by: 'Marta Reyes', on: '', orion: 'No', facts: [] }) : null;
     const al = alD ? { ...alD, typeLabel: TYPE_LABEL[alT.type] || 'Task', dueLabel: alD.dueText.charAt(0).toUpperCase() + alD.dueText.slice(1), dueFg: alT.due === 'Overdue' ? ONAC : ONS,
       hasNote: !!alX.note, noteBy: alX.noteBy || '', note: alX.note || '', sub: alD.count,
@@ -4438,29 +4495,69 @@ class Component extends DCLogic {
     const byStatus = { todo: t => t.st !== 'done', overdue: t => t.due === 'Overdue', done: t => t.st === 'done', all: () => true };
     const chip = (label, count, on, cb) => ({ label, count, go: cb, bg: on ? PC : T, fg: on ? ONPC : ONS, weight: on ? 700 : 600, countFg: on ? ONPC : (label === 'Overdue' ? ONAC : ONSV) });
     const statusChips = [['To do', 'todo'], ['Overdue', 'overdue'], ['Completed', 'done'], ['All', 'all']].map(([l, k]) => chip(l, tasks.filter(byStatus[k]).length + (k === 'done' ? 24 : k === 'all' ? 29 : k === 'todo' ? 5 : 0), s.statusFilter === k, () => this.set({ statusFilter: k, route: k === 'todo' && s.route === 'home' ? 'home' : s.route })));
-    let visible = tasks.filter(byStatus[s.statusFilter]);
+    // Tasks page: the full task catalogue and nothing more (no sims, no exams, no allocations). A row only knows whether this person has started it.
+    const inProg = t => t.st === 'progress' || t.st === 'attention';
+    const CAT_SUB = { 2: '3D walkthrough' };
+    const catRow = t => deco({ ...t, st: inProg(t) ? 'progress' : 'open', sub: CAT_SUB[t.id] || t.sub, icon: /\d/.test(t.icon) ? t.icon : 'T' });
+    let visible = tasks.filter(t => t.type === 'task');
+    if (s.inProgressOnly) visible = visible.filter(inProg);
     if (s.blockFilter) visible = visible.filter(t => t.block.startsWith(s.blockFilter));
-    if (s.acsFilter) visible = visible.filter(t => t.acs.startsWith('AM.II.D'));
+    if (s.moduleFilter) visible = visible.filter(t => t.block.split(' · ')[1] === s.moduleFilter);
+    if (s.acsFilter) visible = visible.filter(t => t.acs === s.acsFilter);
     const stOrder = { attention: 0, progress: 1, open: 2, done: 3 };
     const keyOf = { title: t => t.title.toLowerCase(), block: t => t.block, acs: t => t.acs, due: t => tasks.indexOf(t), status: t => stOrder[t.st] };
     const sortKey = s.sort in keyOf ? s.sort : 'due';
     const sorted = [...visible].sort((a, b) => { const x = keyOf[sortKey](a), y = keyOf[sortKey](b); return (x < y ? -1 : x > y ? 1 : 0) * (s.sortDir === 'desc' ? -1 : 1); });
-    const taskRows = sorted.map(deco);
+    const taskRows = sorted.map(catRow).map(r => ({ ...r, start: () => inProg(r) ? this.set({ route: 'task' }) : whereOpen(r) }));
     const taskCols = [['Task', 'title'], ['Block · module', 'block'], ['ACS', 'acs'], ['Due', 'due']].map(([label, k]) => { const on = sortKey === k; return { label, go: () => this.set({ sort: k, sortDir: on && s.sortDir !== 'desc' ? 'desc' : 'asc' }), fg: on ? ONS : ONSV, arrow: on ? (s.sortDir === 'desc' ? '▼' : '▲') : '' }; });
     const fchip = (label, on, cb) => ({ label, go: cb, bg: on ? PC : T, fg: on ? ONPC : ONS, border: 'none', weight: on ? 700 : 600 });
+    // Filter pickers (Block, Module, ACS): a search field over a fixed-height list; one choice at a time. Lists and ACS names are sample values.
+    const ACS_NAMES = { 'AM.I.A': ['Shop safety rules', 'Personal protective equipment', 'Fire classes and extinguishers', 'Hazard communication'],
+      'AM.I.B': ['Precision measuring tools', 'Torque wrench use', 'Tool calibration records'],
+      'AM.II.D': ['Hydraulic fluid types', 'Reservoir servicing', 'Pump operation', 'Pressure regulation', 'Accumulators', 'Selector valves', 'Actuators', 'Filters and contamination', 'Seals and packings', 'Lines and fittings', 'Landing gear retraction', 'Emergency extension'],
+      'AM.II.E': ['Fuel system layout', 'Fuel selector valves', 'Fuel pumps', 'Fuel quantity indication', 'Fuel leak classification'] };
+    const ACS_EXTRA = { 'AM.II.D': [['R1', 'Working on pressurised systems'], ['R2', 'Fluid contamination'], ['R3', 'Gear collapse during maintenance'], ['S1', 'Service a reservoir'], ['S2', 'Torque a fitting to specification'], ['S3', 'Remove and replace a pump'], ['S4', 'Perform a gear retraction test']],
+      'AM.II.E': [['R1', 'Fuel vapour and ignition sources'], ['S1', 'Inspect a selector valve'], ['S2', 'Check for fuel leaks']] };
+    const acsOptions = Object.keys(ACS_NAMES).flatMap(g => [...ACS_NAMES[g].map((name, i) => ({ group: g, value: g + '.K' + (i + 1), name })), ...(ACS_EXTRA[g] || []).map(([c, name]) => ({ group: g, value: g + '.' + c, name }))]);
+    const MODULES = { 'Block 1': ['Shop safety'], 'Block 2': ['Tools & measurement'], 'Block 3': ['DC circuits', 'AC & generators'], 'Block 4': ['Hydraulic principles', 'Landing gear', 'Pump maintenance'], 'Block 5': ['Fuel systems', 'Pneumatics'], 'Block 6': ['Inspection & return to service'] };
+    const PICK = {
+      block: { key: 'blockFilter', word: 'Block', placeholder: 'Search blocks', options: Object.keys(MODULES).map(b => ({ value: b })) },
+      module: { key: 'moduleFilter', word: 'Module', placeholder: 'Search modules', options: Object.keys(MODULES).flatMap(b => MODULES[b].map(m => ({ group: b, value: m }))) },
+      acs: { key: 'acsFilter', word: 'ACS Code', placeholder: 'Search by code or name', options: acsOptions } };
+    const fpk = PICK[s.pick] || null, fpq = (s.pickQ || '').trim().toLowerCase();
+    const pickSet = (key, value) => this.set({ [key]: value, pick: '', pickQ: '' });
+    const pickHits = fpk ? fpk.options.filter(o => !fpq || o.value.toLowerCase().includes(fpq) || (o.name || '').toLowerCase().includes(fpq)) : [];
+    const pickRows = []; let lastGroup = null;
+    pickHits.forEach(o => { if (o.group && o.group !== lastGroup) { pickRows.push({ isHead: true, label: o.group }); lastGroup = o.group; }
+      const on = s[fpk.key] === o.value; pickRows.push({ isOpt: true, isCode: s.pick === 'acs', isPlain: s.pick !== 'acs', label: o.value, name: o.name || '', tick: on ? '✓' : '', bg: on ? PC : 'transparent', go: () => pickSet(fpk.key, o.value) }); });
+    if (fpk && !pickHits.length) pickRows.push({ isNote: true, label: 'No matches' });
+    const pickPlaceholder = fpk ? fpk.placeholder : '', pickHasSel = !!(fpk && s[fpk.key]);
+    const pickClose = () => this.set({ pick: '', pickQ: '' }), pickClear = () => fpk && pickSet(fpk.key, '');
+    const setPickQ = e => this.set({ pickQ: e.target.value });
+    const pickKey = e => { if (e.key === 'Escape') { e.stopPropagation(); pickClose(); } else if (e.key === 'Enter' && pickHits.length) pickSet(fpk.key, pickHits[0].value); };
+    const pchip = k => { const c = PICK[k], v = s[c.key]; return { ...fchip((v ? (k === 'acs' ? c.word + ': ' + v : v) : c.word) + ' ▾', !!v, () => { this.set({ pick: s.pick === k ? '' : k, pickQ: '' }); setTimeout(() => { const el = document.querySelector('[data-screen-label="Filter picker"] input'); if (el) el.focus(); }, 40); }), open: s.pick === k }; };
     const filterChips = [
-      fchip(s.blockFilter ? s.blockFilter + ' ✕' : 'Block ▾', !!s.blockFilter, () => this.set({ blockFilter: s.blockFilter ? '' : 'Block 4' })),
-      fchip('Module ▾', false, () => this.flash('Module filter: not wired in this prototype')),
-      fchip(s.acsFilter ? 'ACS: AM.II.D ✕' : 'ACS ▾', s.acsFilter, () => this.set({ acsFilter: !s.acsFilter })),
-      fchip('Type ▾', false, () => this.flash('Type filter: not wired in this prototype')),
-      fchip('Status: ' + { todo: 'open', overdue: 'overdue', done: 'completed', all: 'all' }[s.statusFilter] + ' ▾', s.statusFilter !== 'all', () => this.set({ statusFilter: ['todo', 'overdue', 'done', 'all'][(['todo', 'overdue', 'done', 'all'].indexOf(s.statusFilter) + 1) % 4] })),
+      pchip('block'), pchip('module'), pchip('acs'),
+      fchip('In progress', !!s.inProgressOnly, () => this.set({ inProgressOnly: !s.inProgressOnly })),
     ];
     const taskCountLabel = `${taskRows.length} of 37`;
-    // instructor tasks: same catalog, no due column, Start / Resume + edit
+    // Starting a task: when the app does not know the block and/or module the work belongs to, it asks. The canvas option "startAsks" picks the case.
+    const whereOpen = t => { const ask = this.props.startAsks || 'block and module'; const [tb, tm] = t.block.split(' · ');
+      if (ask === 'nothing' || s.role !== 'student') return this.set({ route: 'task' });
+      this.set({ where: { title: t.title, ask, block: ask === 'module only' ? tb : '', module: ask === 'block only' ? tm : '' } }); };
+    const whS = s.where, whReady = !!(whS && whS.block && whS.module);
+    const whRow = (label, on, go) => ({ label, tick: on ? '✓' : '', bg: on ? PC : 'transparent', go });
+    const wh = whS ? { title: { 'block and module': 'Choose block and module', 'module only': 'Choose module', 'block only': 'Choose block' }[whS.ask], lead: 'Choose where to record your progress on ' + whS.title + '.',
+      sections: [
+        whS.ask === 'module only' ? { label: 'Block', isKnown: true, value: whS.block } : { label: 'Block', isList: true, rows: Object.keys(MODULES).map(b => whRow(b, whS.block === b, () => this.set({ where: { ...whS, block: b, module: whS.ask === 'block only' || MODULES[b].includes(whS.module) ? whS.module : '' } }))) },
+        whS.ask === 'block only' ? { label: 'Module', isKnown: true, value: whS.module } : whS.block ? { label: 'Module', isList: true, rows: MODULES[whS.block].map(m => whRow(m, whS.module === m, () => this.set({ where: { ...whS, module: m } }))) } : { label: 'Module', isNote: true, note: 'Choose a block first.' } ],
+      btnBg: whReady ? P : T, btnFg: whReady ? ONP : ONSV, btnCursor: whReady ? 'pointer' : 'default', confirm: () => whReady && this.set({ where: null, route: 'task' }) } : { sections: [] };
+    const clearTaskFilters = () => this.set({ inProgressOnly: false, blockFilter: '', moduleFilter: '', acsFilter: '', pick: '', pickQ: '' });
+    // instructor tasks: same catalogue, Start / Resume + edit
     const instrTaskCols = taskCols.filter(c => c.label !== 'Due');
     const instrTaskRows = taskRows.map(r => { const started = r.st === 'progress' || r.st === 'attention'; const prim = started; return { ...r, btn: started ? 'Resume' : 'Start', btnBg: prim ? P : 'transparent', btnFg: prim ? ONP : ONS, btnBorder: prim ? 'none' : '1.5px solid ' + OUT,
       open: e => { e.stopPropagation(); this.set({ route: 'task' }); }, edit: e => { e.stopPropagation(); this.set({ route: 'taskedit' }); } }; });
-    const taskFooter = s.statusFilter === 'done' || s.statusFilter === 'all' ? '+ 24 more completed' : 'Clear filters to see 26 completed';
+    const taskFooter = s.inProgressOnly || s.blockFilter || s.moduleFilter || s.acsFilter ? 'Clear filters to see all 37 tasks' : '37 tasks';
     // milestones
     const lv = [
       { n: 1, title: 'Level 1 · Fundamentals · Block 1–2', st: 'done', tag: 'Reached 12 Aug', modules: [['Shop safety', 100, '2 / 2'], ['Tools & measurement', 100, '3 / 3']], gate: 'General written', next: 'L2' },
@@ -4943,7 +5040,7 @@ class Component extends DCLogic {
       ...taskVals, ...edVals, ...histVals, ...asmVals, ...otVals, ...genVals, ...rvVals, ...wbVals, ...prVals, ...wdVals, ...wgVals, ...wrVals, ...runVals, ...wmVals, ...wgVals2, ...gdVals, ...invVals, ...oralVals, ...weVals, ...libVals, ...asstVals, ...jobVals, ...catVals, ...trgVals, ...prcVals, ...sysVals, ...wlVals, ...wleVals,
       theme: s.theme, logoFilter: dark ? 'invert(1)' : 'none', contextLabel, initials, userName, userRole, userEmail, personas, isStaff,
       rail, railBottom, routeLabel, isStudentHome, isStartHere, ...shVals, isTasks, isInstructorTasks, isMilestones, isInstructorHome, isAdminHome, isPlaceholder, isDesignStudio,
-      path, homeRows, isAlloc: !!alD, al, statusChips, taskRows, taskCols, filterChips, taskCountLabel, taskFooter, levels, instrTaskCols, instrTaskRows,
+      path, homeRows, isAlloc: !!alD, al, statusChips, taskRows, taskCols, filterChips, taskCountLabel, isWhere: !!whS, wh, clearTaskFilters, pickRows, pickQ: s.pickQ || '', setPickQ, pickKey, pickPlaceholder, pickHasSel, pickClose, pickClear, taskFooter, levels, instrTaskCols, instrTaskRows,
       roster, selLabel, selFg, msgLabel, allocLabel, toggleAll, counts, rosterCountLabel, kpis, acs, dist,
       isAssignments, asgChips, asgRows, asgCountLabel, asgFooter, asgCounts,
       groupTabs, groupTitle, groupContext, weakAreas, weakSub, ...anVals, ...rpVals, ...gpVals,
@@ -4955,7 +5052,7 @@ class Component extends DCLogic {
       pfRoles: [['student', 'Student'], ['instructor', 'Instructor'], ['admin', 'Admin']].map(([k, label]) => { const on = s.role === k; return { label, selected: on ? 'true' : 'false', bg: on ? PC : 'transparent', hoverBg: on ? PC : SCL, fg: on ? ONPC : ONS, weight: on ? 600 : 400, pick: () => this.set({ role: k, identity: s.identity || s.role, route: 'home', sel: {}, pfRole: false }) }; }),
       pfPhoto: () => this.flash('Change photo is not designed yet'), pfPrivacy: () => this.flash('Privacy Policy opens outside the app'), pfHelp: () => this.set({ help: true, cmdk: false, menu: false, bell: false }),
       openCmdk: () => this.set({ cmdk: true, bell: false, menu: false }), toggleBell: () => this.set({ bell: !s.bell, cmdk: false, menu: false }), toggleMenu: () => this.set({ menu: !s.menu, pfRole: false, cmdk: false, bell: false }),
-      closeAll: () => this.set({ alloc: null, cmdk: false, bell: false, menu: false, allocate: false, picker: false, meta: false, groupPicker: false, gd: null, ad: null, libMenu: null, libAddTo: null, inv: null, qd: null, gen: null, wd: null, wg: null, wle: null, catEd: null, release: false, history: false, worklog: false, mediaOpen: false, simChoice: null, help: false }),
+      closeAll: () => this.set({ where: null, alloc: null, cmdk: false, bell: false, menu: false, allocate: false, picker: false, meta: false, groupPicker: false, gd: null, ad: null, libMenu: null, libAddTo: null, inv: null, qd: null, gen: null, wd: null, wg: null, wle: null, catEd: null, release: false, history: false, worklog: false, mediaOpen: false, simChoice: null, help: false }),
       help: !!s.help, browseFaqs: () => { this.set({ help: false }); this.flash('FAQs page: next up'); }, openFeedbackForm: () => { this.set({ help: false }); this.flash('Opening feedback form in a new tab'); }, stop: e => e.stopPropagation(), setQuery: e => this.set({ query: e.target.value }),
       toggleTheme: () => this.set({ theme: dark ? 'light' : 'dark' }), toggleStudentMode: () => this.set({ role: 'student', route: 'home', menu: false }),
       goTasks: go('tasks'), goMilestones: go('milestones'), openTask: () => s.role === 'student' ? this.set({ route: 'task' }) : this.flash('Task editor: next to design'),

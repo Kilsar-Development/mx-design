@@ -6,13 +6,13 @@ Anything left out is listed below.
 ## Contents
 
 - `CLAUDE.md`
-- `DECISIONS.md`
 - `Gap Analysis - Roles & Flows.dc.html`
 - `Mx Mobile.dc.html`
 - `Mx Web Login.dc.html`
 - `Mx Web.dc.html`
 - `_ref/mx-web-app.dc.html`
 - `_ref/release-notes.js`
+- `_ref/support.js`
 - `_ref/web-app.jsx`
 - `assets/icons/orionOutline.png`
 - `assets/sim-thumbs/circuit-trainer.png`
@@ -68,10 +68,14 @@ Anything left out is listed below.
 - `uploads/pasted-1793281476464-0.png`
 - `uploads/pasted-1793282088719-0.png`
 - `uploads/pasted-1793282236549-0.png`
+- `_runtime/` — what runs the pages in a browser; not part of the design
 
 ## Viewing
 
-To view a page, start a local web server in this folder (for example `python3 -m http.server`), then open a page through it. These are the project’s own files, so a page that relies on the editor may not run from a folder.
+Unpack the zip, then double-click a page to open it. Each page has one added script tag, which loads `_runtime/open-from-disk.js`.
+`_runtime/` holds copies of the text files as they were at export, so a page opened this way doesn’t show later edits to them. Files over 8 MB have no copy, and copies stop at 128 MB in all.
+After editing, or if a page looks empty or broken, start a local web server in this folder (for example `python3 -m http.server`) and open the page through it.
+A page that relies on the editor, or calls Claude, may not run from a folder.
 
 ## Left out of this export
 

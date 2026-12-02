@@ -1,6 +1,6 @@
 # Project: Mx product vision & UX overhaul
 
-This file holds the standing rules for this project: read it before changing anything. The dated record of what Joel asked for and what was built for each piece of work is in `DECISIONS.md`; read the section for the page you are about to touch, and add to that file, not this one, when something is decided.
+This file holds the standing rules for this project: read it before changing anything. No record of decisions is kept in this project.
 
 ## Reference: MX mocks (V1 product)
 - Project `22570fd9-2e4e-40d4-beb2-270816805784` (https://claude.ai/design/p/22570fd9-2e4e-40d4-beb2-270816805784). Pull content/features from it into V2 as needed. Key files: `Web App.dc.html` → `web-app.jsx` (all screens), `Mobile App.dc.html`, `release-notes.js` (shared `window.MX_RELEASES`), `simulators/`. Local copies for grep live in `_ref/` (read-only reference, not part of V2).
@@ -29,13 +29,13 @@ The design system is its own artifact: **MX DS V3**, https://claude.ai/artifact/
 - **Spacing.** Padding, gap and margin use only the `Sizing` constants: `var(--sizingTiny)` 4, `var(--sizingXSmall)` 6, `var(--sizingSmall)` 12, `var(--sizingMed)` 20, `var(--sizingLarge)` 32, `var(--sizingXLarge)` 64 (0, 1px and 2px insets are allowed).
 - **Radius.** `var(--xSmallBorderRadius)` 4, `var(--smallBorderRadius)` 8, `var(--medBorderRadius)` 12, `var(--largeBorderRadius)` 24, `50%` for circles. Fully rounded = half the widget's fixed height, written as that number.
 - **Heights, one per kind of widget.** Main button 40; small button 32; icon button 36; small icon button and close 32; filter chip 30; segmented control track 36 / segment 30; stepper step 36; status pill and code tag 24; badge 20; switch 22; checkbox 22; text field 48; compact text field 40; avatar 26 (signed-in user 36). Text on them: buttons bodyBold / bodySemiBold (small: labelBold / labelSemiBold); chips and segments labelSemiBold, labelBold when selected; pills and badges captionSemiBold.
-- **Shadow and motion.** Only `var(--mx-drop-shadow)`. Motion is written out: `cubic-bezier(0.42, 0, 0.58, 1)`; 80, 125, 250, 500ms.
+- **Shadow and motion.** Only `var(--mx-drop-shadow)`. Motion is written out: the standard curve `cubic-bezier(0.42, 0, 0.58, 1)`; 80, 125, 250, 500ms. The bouncy curve `cubic-bezier(0.34, 1.56, 0.64, 1)` is only for something being created (the loading animation), never hover, presses, drawers or screen changes.
 - **Kinds of widget with no agreed height yet** (left as drawn; ask Joel before standardising): header search box, round icon buttons, large avatars, numbered and lettered circles, media thumbnails, path and step circles, small icon toggles, progress bars, menu rows, square tags.
 - Direction is unchanged: teal and amber on a warm neutral; no big colour-block hero; the main colour only on primary actions, the active rail item, the path and progress fill.
 
 ### State of the pages
 - `Mx Web.dc.html` is the true web mock. It, `Mx Web Login.dc.html`, `Mx Mobile.dc.html` and `Gap Analysis - Roles & Flows.dc.html` are on MX DS V3 and pass the check.
-- `design-studio.jsx` is the Design Studio screen that Mx Web loads (see "Design Studio" in `DECISIONS.md`). It is under the same check: `node tools/check-ds.js design-studio.jsx`.
+- `design-studio.jsx` is the Design Studio screen that Mx Web loads. It is under the same check: `node tools/check-ds.js design-studio.jsx`.
 - Removed on 16 Nov 2026 (Joel's decision): the pages `DS V2 Colors`, `Mx Student Home - Look and Feel` and `Mx IA Explorations`; the `ds-v2/` folder; and `_ds/` (the older Kilsar design system that came across from Claude Design).
 
 ## How to work here
@@ -43,7 +43,7 @@ The design system is its own artifact: **MX DS V3**, https://claude.ai/artifact/
 - Say plainly what was and was not checked. Open a page in the viewer only where he has allowed it (he has for Mx Web work and for the login page's animations).
 - Product screens he supplies are old designs: redraw them on MX DS V3 and current patterns, and report every change from the original. Do not draw a screen he has not supplied or asked for.
 - Client data shown in his screenshots (option names, workspace names, questions) is kept as written. Do not use Titan data.
-- New values the design system lacks (a size, a curve, a blur, a gradient) are flagged to him as proposals when used, and recorded in `DECISIONS.md` until he approves or drops them.
+- New values the design system lacks (a size, a curve, a blur, a gradient) are flagged to him as proposals when used.
 
 ## Notes that apply to particular files
 - `design-studio.jsx` is a React component file loaded by `Mx Web.dc.html`, not page template: it cannot be edited by clicking in the canvas editor. Font size, weight and letter spacing may be written only in its `TX` table between the two `ds-check:text-tokens` markers; everything else uses `tx("tokenName", colour)`. Publish it with content type `text/javascript`.
