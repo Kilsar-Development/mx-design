@@ -2259,6 +2259,10 @@ a{color:var(--primary)}a:hover{color:var(--onPrimaryContainer)}
   <x-import component-from-global-scope="DesignStudio" from="./design-studio.jsx" theme="{{ theme }}" hint-size="100%,100%"></x-import>
   </sc-if>
 
+  <sc-if value="{{ isIntegrations }}" hint-placeholder-val="{{ false }}">
+    <iframe title="Integrations" src="{{ integrationsSrc }}" style="display:block;width:100%;height:calc(100vh - 60px);border:0"></iframe>
+  </sc-if>
+
   <sc-if value="{{ isPlaceholder }}" hint-placeholder-val="{{ false }}">
   <div data-screen-label="Placeholder" style="display:flex;flex-direction:column;gap:var(--sizingMed);padding:var(--sizingMed) var(--sizingLarge) var(--sizingLarge);animation:mx-in 250ms cubic-bezier(0.42, 0, 0.58, 1)">
     <h1 style="margin:0;font-size:30px;font-weight:700;letter-spacing:-0.02em">{{ routeLabel }}</h1>
@@ -3344,7 +3348,8 @@ class Component extends DCLogic {
     const isLibrary = r === 'library', isAssistant = r === 'assistant', isJobs = r === 'jobs';
     const segOn = { bg: 'var(--surface)', fg: ONS, shadow: 'var(--mx-drop-shadow)' }, segOff = { bg: 'transparent', fg: ONSV, shadow: 'none' };
     const isDesignStudio = isStaff && r === 'designstudio';
-    const isPlaceholder = !(isDesignStudio || isReport || isStartHere || isStudentHome || isTasks || isInstructorTasks || (isStaff && r === 'workspace') || isMilestones || isInstructorHome || isAssignments || isAdminHome || isRelease || isTask || isInstructorTask || isTaskEdit || isTraining || isAssessments || isLibrary || isAssistant || isJobs || isWorklog || isProcedures || isSystems || isTriage || isCatalog);
+    const isIntegrations = s.role === 'admin' && r === 'integrations';
+    const isPlaceholder = !(isIntegrations || isDesignStudio || isReport || isStartHere || isStudentHome || isTasks || isInstructorTasks || (isStaff && r === 'workspace') || isMilestones || isInstructorHome || isAssignments || isAdminHome || isRelease || isTask || isInstructorTask || isTaskEdit || isTraining || isAssessments || isLibrary || isAssistant || isJobs || isWorklog || isProcedures || isSystems || isTriage || isCatalog);
     // Jobs (ported from MX Tickets; label = Job)
     const jp = (...names) => names;
     const JOBS0 = [
@@ -5220,7 +5225,7 @@ class Component extends DCLogic {
     return {
       ...taskVals, ...edVals, ...histVals, ...asmVals, ...otVals, ...genVals, ...rvVals, ...wbVals, ...prVals, ...wdVals, ...wgVals, ...wrVals, ...runVals, ...wmVals, ...wgVals2, ...gdVals, ...invVals, ...oralVals, ...weVals, ...libVals, ...asstVals, ...jobVals, ...catVals, ...trgVals, ...prcVals, ...sysVals, ...wlVals, ...wleVals,
       theme: s.theme, logoFilter: dark ? 'invert(1)' : 'none', contextLabel, initials, userName, userRole, userEmail, personas, isStaff,
-      rail, railBottom, routeLabel, isStudentHome, isStartHere, ...shVals, isTasks, isInstructorTasks, isMilestones, isInstructorHome, isAdminHome, isPlaceholder, isDesignStudio,
+      rail, railBottom, routeLabel, isStudentHome, isStartHere, ...shVals, isTasks, isInstructorTasks, isMilestones, isInstructorHome, isAdminHome, isPlaceholder, isDesignStudio, isIntegrations, integrationsSrc: `integrations.html?theme=${s.theme}`,
       path, homeRows, isAlloc: !!alD, al, statusChips, taskRows, taskCols, filterChips, taskCountLabel, taskAdd, isNewTask: !!ntS, nt, isTaskSum: !!tsT, ts, taskEmptyDisplay: taskFavOnly && !taskRows.length ? 'flex' : 'none', taskFavToggle: () => this.set({ taskFavOnly: !taskFavOnly }), taskFavTitle: taskFavOnly ? 'Show everything' : 'Show favorites only', taskFavFill: taskFavOnly ? 'currentColor' : 'none', taskFavBg: taskFavOnly ? PC : 'var(--surface)', taskFavFg: taskFavOnly ? ONPC : ONSV, taskFavBorder: taskFavOnly ? PC : 'var(--outlineVariant)', isWhere: !!whS, wh, clearTaskFilters, pickRows, pickQ: s.pickQ || '', setPickQ, pickKey, pickPlaceholder, pickHasSel, pickClose, pickClear, taskFooter, levels, instrTaskCols, instrTaskRows,
       roster, selLabel, selFg, msgLabel, allocLabel, toggleAll, counts, rosterCountLabel, kpis, acs, dist,
       isAssignments, asgChips, asgRows, asgCountLabel, asgFooter, asgCounts,

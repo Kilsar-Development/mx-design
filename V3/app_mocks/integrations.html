@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integrations · MX</title><link rel="stylesheet" href="ds/mx/tokens.css">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--surfaceContainerLow);color:var(--onSurface);font-family:var(--font-sans);font-size:14px;font-weight:400}
+main{min-height:100vh;display:flex;flex-direction:column;gap:var(--sizingMed);padding:var(--sizingMed) var(--sizingLarge) var(--sizingLarge)}
+h1,h2,p{margin:0}
+h1{font-size:30px;font-weight:700;letter-spacing:-.02em}
+h2{font-size:18px;font-weight:700}
+p,small{color:var(--onSurfaceVariant)}
+small{font-size:13px;font-weight:400}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:var(--sizingSmall)}
+.stack,form{display:flex;flex-direction:column;gap:var(--sizingSmall)}
+button,input,textarea,summary{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{height:40px;border:1px solid var(--outline);background:var(--surface);border-radius:var(--smallBorderRadius);padding:0 var(--sizingMed);font-size:14px;font-weight:600}
+button.primary{background:var(--primary);color:var(--onPrimary);border:0;font-size:14px;font-weight:700}
+button:disabled{opacity:.5;cursor:default}
+.icon{height:32px;width:32px;padding:0;border:0;background:transparent}
+.segments{display:inline-flex;align-self:start;align-items:center;padding:0 var(--sizingTiny);height:36px;background:var(--tertiary);border-radius:var(--medBorderRadius)}
+.segments button{height:30px;border:0;background:transparent;color:var(--onTertiary);font-size:13px;font-weight:600}
+.segments [aria-pressed=true]{background:var(--surface);color:var(--onSurface);box-shadow:var(--mx-drop-shadow);font-size:13px;font-weight:700}
+.panel,dialog{background:var(--surface);border:1px solid var(--outline);border-radius:var(--medBorderRadius);color:var(--onSurface)}
+.panel{flex:1}
+.empty{display:flex;align-items:center;justify-content:center;text-align:center;padding:var(--sizingLarge)}
+.empty .stack{width:min(90%,780px);align-items:center}
+.empty p{max-width:480px}
+.empty h2{font-size:16px;font-weight:600}
+.empty button{width:100%}
+.mark{display:grid;place-items:center;background:var(--tertiary);color:var(--onTertiary);border-radius:50%;width:56px;height:56px}
+svg{width:18px;height:18px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wizard{display:grid;grid-template-columns:minmax(150px,24%) 1fr}
+aside,article,footer,.entry{padding:var(--sizingMed)}
+aside{border-right:1px solid var(--outlineVariant)}
+.step{height:36px;display:flex;align-items:center;gap:var(--sizingSmall);padding:0 var(--sizingSmall);color:var(--onSurfaceVariant);font-size:14px;font-weight:600}
+.step.current{height:36px;border-radius:18px;background:var(--primaryContainer);color:var(--onPrimaryContainer);font-size:14px;font-weight:700}
+.workspace{display:flex;flex-direction:column}
+article,form{flex:1}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sizingSmall);margin-top:var(--sizingMed)}
+.provider{display:flex;flex-direction:column;gap:var(--sizingXSmall);border:1px solid var(--outline);border-radius:var(--medBorderRadius);padding:var(--sizingMed)}
+.provider:first-child{border:2px solid var(--primary)}
+.badge{background:var(--tertiary);color:var(--onTertiary);display:inline-flex;align-items:center;height:24px;padding:0 var(--sizingSmall);border-radius:12px;font-size:12px;font-weight:600}
+footer,.entry{border-top:1px solid var(--outlineVariant)}
+footer p{margin-left:auto;text-align:right}
+.crumb{align-self:start;border:0;padding:0;background:transparent;height:auto;font-size:13px;font-weight:400}
+dialog{position:fixed;inset:var(--sizingSmall) var(--sizingSmall) var(--sizingSmall) auto;margin:0;width:min(460px,95vw);height:calc(100% - 2 * var(--sizingSmall));max-height:none;padding:0;box-shadow:var(--mx-drop-shadow)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:var(--scrim);opacity:.4}
+dialog header,.fields{padding:var(--sizingMed)}
+dialog header{border-bottom:1px solid var(--outlineVariant)}
+form{min-height:0;gap:0}
+.fields{flex:1;overflow:auto;gap:var(--sizingMed)}
+label,.field{display:grid;gap:var(--sizingXSmall);font-size:13px;font-weight:400}
+input:not([type=checkbox]),textarea,summary{width:100%;height:48px;border:1px solid var(--outline);border-radius:var(--smallBorderRadius);padding:var(--sizingSmall);background:var(--surface);color:var(--onSurface);font-size:14px;font-weight:400}
+textarea{height:auto;resize:vertical}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--primary)}
+.choice{display:flex;align-items:center}
+.switch{appearance:none;width:40px!important;height:22px;border-radius:11px;background:var(--tertiary);border:1px solid var(--outline);cursor:pointer}
+.switch:checked{background:var(--primary)}
+.switch:before{content:"";display:block;width:16px;height:16px;margin:2px;border-radius:50%;background:var(--onTertiary)}
+.switch:checked:before{transform:translateX(17px);background:var(--onPrimary)}
+dialog footer{justify-content:flex-end}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wizard{grid-template-columns:1fr}aside{border-right:0}.row,header,footer{flex-wrap:wrap}}
+</style></head><body>
+<svg hidden aria-hidden="true"><defs>
+<symbol id="cloud" viewBox="0 0 24 24"><path d="M6 19a5 5 0 0 1-1-10 7 7 0 0 1 13-1 5.5 5.5 0 0 1 0 11Z"/></symbol>
+<symbol id="hook" viewBox="0 0 24 24"><path d="M8 7a4 4 0 1 1 7 1l4 7M19 13a4 4 0 1 1-4 6H7M9 18a4 4 0 1 1-5-4l5-8"/></symbol>
+</defs></svg>
+<main id="landing">
+<header><div class="stack"><h1>Integrations</h1><p><span id="subtitle"></span> <button class="icon" id="refresh" aria-label="Refresh webhooks" hidden>↻</button></p></div><button class="primary" id="add"></button></header>
+<nav class="segments" aria-label="Integration type"><button id="sources"><svg><use href="#cloud"/></svg> Data sources</button><button id="hooks"><svg><use href="#hook"/></svg> Webhooks</button></nav>
+<section class="panel empty" id="empty"><div class="stack"><span class="mark"><svg><use id="emptyIcon" href="#cloud"/></svg></span><h2 id="emptyTitle"></h2><p id="emptyCopy"></p><button id="connect">＋ Connect a data source</button></div></section>
+<section class="panel" id="saved" aria-label="Webhook integrations" hidden></section></main>
+<main id="wizard" hidden><button class="crumb back">Integrations › Data sources › Connect</button><h1>Connect a data source</h1>
+<section class="wizard panel"><aside><div class="step current" aria-current="step">①　Provider</div><div class="step">②　Location</div><div class="step">③　Grant access</div><div class="step">④　Sync options</div></aside>
+<div class="workspace"><article><div class="stack"><h2>Where are your files?</h2><p>MX reads files in place and indexes them. It never changes your source files.</p></div><div class="grid" id="providers"></div></article>
+<footer><button class="back">Cancel</button><p>No connector identity is configured for this deployment, so sources can't be connected yet.</p><button disabled>Continue</button></footer></div></section></main>
+<dialog id="drawer" aria-labelledby="drawerTitle"><header><h2 id="drawerTitle">New integration</h2><button class="icon" id="closeDrawer" aria-label="Close">×</button></header>
+<form id="form"><div class="fields stack">
+<label>Name<input id="nameField" required placeholder="Enter your integration name"></label>
+<div class="field"><span id="eventsLabel">Events</span><details id="events"><summary aria-labelledby="eventsLabel picked"><span id="picked">Choose events</span></summary></details></div>
+<label>Webhook URL<textarea id="urlField" required rows="3" placeholder="e.g. https://example.com/hooks/kilsar"></textarea></label>
+<div class="field"><label for="keyField">Signing key</label><div class="row"><input id="keyField" required placeholder="44-character Base64 key"><button type="button" class="icon" id="copy" aria-label="Copy signing key">⧉</button></div><button type="button" id="generate">Generate secure key</button></div>
+<label class="row">Active<input class="switch" type="checkbox" role="switch" id="active" checked></label></div>
+<footer><button type="button" id="cancel">Cancel</button><button class="primary" id="save" disabled>Save</button></footer></form></dialog>
+<script>
+const $=id=>document.getElementById(id);
+document.documentElement.dataset.theme=new URLSearchParams(location.search).get('theme')==='light'?'light':'dark';
+let webhooks=false;
+const subscriptions=[];
+function render(){
+  const w=webhooks;
+  $('sources').setAttribute('aria-pressed',!w); $('hooks').setAttribute('aria-pressed',w);
+  $('subtitle').textContent=w?'Hook workspace events into your custom webhook.':'Connect a storage bucket or share once. New and changed files are pulled in and indexed automatically.';
+  $('add').textContent=w?'＋ Integration':'＋ Connect a data source'; $('refresh').hidden=!w;
+  $('emptyTitle').textContent=w?'No integrations yet':'No data sources yet';
+  $('emptyIcon').setAttribute('href',w?'#hook':'#cloud');
+  $('emptyCopy').textContent=w?"Pair events with a webhook URL and we'll start delivering payloads.":"Connect a storage bucket once. New and changed files are pulled in and indexed automatically. MX reads files in place and never changes them.";
+  $('connect').hidden=w; $('empty').hidden=w&&subscriptions.length>0; $('saved').hidden=!$('empty').hidden;
+  $('saved').replaceChildren(...subscriptions.map(s=>{
+    const row=document.createElement('div'); row.className='row entry';
+    [s.name,s.events.join(', '),s.active?'Active':'Inactive'].forEach(t=>{const el=document.createElement('span');el.textContent=t;row.append(el)});return row;
+  }));
+}
+const providers=[['Google Cloud Storage','Keyless · read only','M6 19a5 5 0 0 1-1-10 7 7 0 0 1 13-1 5.5 5.5 0 0 1 0 11Z'],['Amazon S3','IAM role · identity federation','M3 4h18v5H3zM5 9v11h14V9M9 13h6'],['Azure Blob Storage','Federated credential','M12 2a10 10 0 1 0 .01 0M8 15a3 3 0 0 1 0-6 4 4 0 0 1 7 0 3 3 0 0 1 0 6Z'],['SharePoint','App registration · read only','M3 5h7l2 3h9v12H3z'],['Network share','On-site sync agent','M9 2h6v5H9zM12 7v5M5 16v-4h14v4M2 16h6v5H2zM16 16h6v5h-6z'],['SFTP','MX public key','M7 6a5 5 0 1 0 .01 0M12 11h10l-3 3-2-2-2 2']];
+$('providers').innerHTML=providers.map(([n,d,path],i)=>`<div class="provider"><div class="row"><svg viewBox="0 0 24 24"><path d="${path}"/></svg>${i?'<span class="badge">Roadmap</span>':'<span aria-label="Selected">✓</span>'}</div><strong>${n}</strong><small>${d}</small></div>`).join('');
+function wizard(open){$('wizard').hidden=!open;$('landing').hidden=open;(open?document.querySelector('.back'):$('add')).focus()}
+$('connect').onclick=()=>wizard(true);document.querySelectorAll('.back').forEach(b=>b.onclick=()=>wizard(false));
+$('sources').onclick=()=>{webhooks=false;render()};$('hooks').onclick=()=>{webhooks=true;render()};$('refresh').onclick=render;
+$('add').onclick=()=>{if(!webhooks)return wizard(true);$('form').reset();$('events').open=false;validate();$('drawer').showModal();$('nameField').focus()};
+$('cancel').onclick=$('closeDrawer').onclick=()=>$('drawer').close();
+for(const event of ['Failed written exam','Completed written exam','Failed oral exam','Completed oral exam']){
+  const label=document.createElement('label'),input=document.createElement('input');label.className='choice';input.type='checkbox';input.value=event;label.append(input,event);$('events').append(label);
+}
+const selected=()=>[...$('events').querySelectorAll(':checked')].map(e=>e.value);
+function validate(){
+  const chosen=selected();$('picked').textContent=chosen.join(', ')||'Choose events';
+  let validUrl=false;try{validUrl=new URL($('urlField').value).protocol==='https:'}catch{}
+  const key=$('keyField').value;
+  $('save').disabled=!($('nameField').value.trim()&&chosen.length&&validUrl&&/^[A-Za-z0-9+/]{43}=$/.test(key)&&btoa(atob(key))===key);
+  $('copy').disabled=!key;
+}
+$('form').oninput=validate;
+$('generate').onclick=()=>{$('keyField').value=btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))));validate()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('keyField').value)}catch{$('keyField').select()}};
+$('form').onsubmit=e=>{e.preventDefault();validate();if($('save').disabled)return;subscriptions.push({name:$('nameField').value.trim(),events:selected(),active:$('active').checked});$('drawer').close();render()};
+$('drawer').onclose=()=>{$('form').reset();$('add').focus()};render();
+</script></body></html>
